@@ -38,6 +38,9 @@ DOMAIN-SUFFIX,steampipe.steamcontent.com
 DOMAIN-SUFFIX,oracle.com
 DOMAIN-SUFFIX,oraclecloud.com
 
+# --- 视频 CDN 直连（片源分发域名，走代理反而慢、还容易触发限速）---
+DOMAIN-SUFFIX,rrcdnbf6.com
+
 # --- 局域网 / 内网 ---
 IP-CIDR,10.0.0.0/8,no-resolve
 IP-CIDR,127.0.0.0/8,no-resolve
