@@ -29,6 +29,15 @@ DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notebooklm.google.com
+
+# Antigravity / Gemini / AI Studio 的 .google、.goog、.studio 域名（不在 google.com / googleapis.com 后缀下）
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,antigravity-unleash.goog
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,aistudio.google
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,oaistatic.com
