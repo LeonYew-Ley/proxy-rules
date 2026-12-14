@@ -38,6 +38,8 @@ DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,aistudio.google
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,ai.studio
+# conductor.build：Cloudflare 会拦截香港节点出口，归入 AI 组
+DOMAIN-SUFFIX,conductor.build
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,oaistatic.com
