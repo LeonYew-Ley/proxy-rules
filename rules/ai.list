@@ -40,6 +40,9 @@ DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,ai.studio
 # conductor.build：Cloudflare 会拦截香港节点出口，归入 AI 组
 DOMAIN-SUFFIX,conductor.build
+# arena.ai / lmarena.ai：Cloudflare 会拦截香港与 AWS 机房出口
+DOMAIN-SUFFIX,arena.ai
+DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,oaistatic.com
