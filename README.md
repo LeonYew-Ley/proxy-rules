@@ -30,10 +30,11 @@
 | `ai.list` | AI自动选择 | AI、Google、Cloudflare、STUN、公共 DNS IP |
 | `spotify.list` | Spotify-TW | Spotify 域名走台湾节点（Clash / Shadowrocket 共用） |
 | `spotify-process.list` | Spotify-TW（仅 Clash） | `PROCESS-NAME,Spotify.exe`；小火箭不使用此文件 |
+| `pcdn.list` | REJECT | Bilibili PCDN / MCDN 媒体节点（须排在直连与 GEOIP,CN 之前） |
 | `ads.list` | REJECT | 广告（上游自动生成） |
 | `jsh-proxy.list` | 🔰 节点选择 | 上游手工代理列表（Telegram 等，自动生成） |
 
-匹配顺序：私有直连 → direct → tailscale → Spotify-TW → steam → video → download → work → ai → ads → jsh-proxy → GEOIP,CN → FINAL。
+匹配顺序：私有直连 → pcdn → direct → tailscale → Spotify-TW → steam → video → download → work → ai → ads → jsh-proxy → GEOIP,CN → FINAL。
 
 ## 策略组 / 机场前缀
 

@@ -126,4 +126,40 @@ assert any(
     line.startswith("RULE-SET," + direct_rule + ",") for line in shadowrocket
 ), "Both clients must use the same direct rule version"
 
-print("OK: group filters, references, video tiers, thumbnail rules, Docker rules, and Spotify-TW")
+pcdn_rule = next(
+    line.split(",", 1)[1]
+    for line in lines
+    if line.startswith("ruleset=REJECT,") and "/rules/pcdn.list" in line
+)
+assert urlsplit(pcdn_rule).query, "PCDN rules need a cache version"
+assert any(
+    line.startswith("RULE-SET," + pcdn_rule + ",REJECT") for line in shadowrocket
+), "Both clients must use the same PCDN rule version"
+ini_rulesets = [line for line in lines if line.startswith("ruleset=")]
+pcdn_ini_idx = next(i for i, line in enumerate(ini_rulesets) if "/rules/pcdn.list" in line)
+direct_ini_idx = next(i for i, line in enumerate(ini_rulesets) if "/rules/direct.list" in line)
+geoip_ini_idx = next(i for i, line in enumerate(ini_rulesets) if "GEOIP,CN" in line)
+assert pcdn_ini_idx < direct_ini_idx < geoip_ini_idx, "PCDN REJECT must precede DIRECT and GEOIP,CN"
+sr_rules = [
+    line
+    for line in shadowrocket
+    if line.startswith("RULE-SET,") or line.startswith("GEOIP,") or line.startswith("DOMAIN")
+]
+pcdn_sr_idx = next(i for i, line in enumerate(sr_rules) if "/rules/pcdn.list" in line)
+direct_sr_idx = next(i for i, line in enumerate(sr_rules) if "/rules/direct.list" in line)
+geoip_sr_idx = next(i for i, line in enumerate(sr_rules) if line.startswith("GEOIP,CN"))
+assert pcdn_sr_idx < direct_sr_idx < geoip_sr_idx, "Shadowrocket PCDN REJECT must precede DIRECT and GEOIP,CN"
+pcdn_lines = (ROOT / "rules" / "pcdn.list").read_text(encoding="utf-8").splitlines()
+for domain in [
+    "mcdn.bilivideo.cn",
+    "mcdn.bilivideo.com",
+    "pcdn.bilivideo.cn",
+    "pcdn.bilivideo.com",
+    "edge.mountaintoys.cn",
+    "szbdyd.com",
+]:
+    assert f"DOMAIN-SUFFIX,{domain}" in pcdn_lines, "Missing PCDN rule: " + domain
+for forbidden in ["bilibili.com", "biliapi.net", "biliapi.com", "bilivideo.com"]:
+    assert f"DOMAIN-SUFFIX,{forbidden}" not in pcdn_lines, "PCDN list must not block " + forbidden
+
+print("OK: group filters, references, video tiers, thumbnail rules, Docker rules, Spotify-TW, and Bilibili PCDN")
