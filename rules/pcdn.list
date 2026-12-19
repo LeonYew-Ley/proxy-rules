@@ -1,0 +1,24 @@
+# pcdn.list — Bilibili PCDN / MCDN 媒体节点（→ REJECT）
+# 格式：Surge/Shadowrocket classical（不带策略），subconverter 与 Shadowrocket RULE-SET 通用
+# 拦截后客户端回落到 upos-sz-mirror* 等正规 CDN。不要加入 bilibili.com、biliapi.*、
+# upos-sz-mirror* / upos-sz-estg*、cn-*.bilivideo.com 等正常站点与镜像 CDN。
+
+# --- MCDN / PCDN 调度域名（playurl 常见 os=mcdn，端口多为 4483 / 8082）---
+DOMAIN-SUFFIX,mcdn.bilivideo.cn
+DOMAIN-SUFFIX,mcdn.bilivideo.com
+DOMAIN-SUFFIX,mcdn.bilivideo.net
+DOMAIN-SUFFIX,pcdn.bilivideo.cn
+DOMAIN-SUFFIX,pcdn.bilivideo.com
+
+# --- 第三方 PCDN：山雾 / 迅雷星域 ---
+DOMAIN-SUFFIX,edge.mountaintoys.cn
+DOMAIN-SUFFIX,mountaintoys.cn
+DOMAIN-SUFFIX,szbdyd.com
+DOMAIN-SUFFIX,smtcdns.net
+
+# --- PPIO / 七牛 Kodo PCDN 入口与 302 落点 ---
+DOMAIN-SUFFIX,ppio.bilivideo.com
+DOMAIN-SUFFIX,kodo.bilivideo.com
+DOMAIN,upos-sz-302ppio.bilivideo.com
+DOMAIN,upos-sz-302kodo.bilivideo.com
+DOMAIN-SUFFIX,nexusedgeio.com
