@@ -16,6 +16,7 @@
 | `scripts/update-jsh.sh` | 从 Johnshall 上游拆出 `ads.list` / `jsh-proxy.list` |
 | `.github/workflows/update-ads.yml` | 每天自动跑上面的脚本 |
 | `scripts/check-private.sh` | 推送前检查有没有私有信息 |
+| `scripts/spotify-mitm/` | 桌面端 Spotify 解锁/去广告本地 MITM 桥（可选，见下文） |
 
 ## 规则列表
 
@@ -77,6 +78,26 @@ Clash 和 Shadowrocket 都按重命名后的前缀过滤（如 `^EX·`）。不�
 - B 站视频 CDN 直连与 fake-ip 规避（电脑端变通）
 - Clash 里针对 grok.com / x.ai 的 QUIC 拒绝（小火箭配置已有 `block-quic = all-proxy`）
 - Kiro / OpenCode / Tailscale 等 `PROCESS-NAME` 直连（注释已说明只在电脑 Script 里）
+
+## 桌面端 Spotify 解锁（可选）
+
+Clash Verge / mihomo 内核只有分流，没有 HTTPS 解密（MITM），Surge / Shadowrocket / 官方 Clash App 那种 Spotify 模块在电脑上直接用不了。需要时可跑本仓库自带的 Node 桥：
+
+```powershell
+cd scripts/spotify-mitm
+npm ci
+node selftest.js
+node gen-cert.js
+certutil -user -addstore Root "$env:APPDATA\spotify-mitm\ca.crt"
+node mitm.js   # 常驻 127.0.0.1:8899
+```
+
+再在 Clash Verge 的全局 `Script.js` 里加 `{ name: 'Spotify-MITM', type: 'http', server: '127.0.0.1', port: 8899 }` 代理，并把 `spclient.wg.spotify.com`、`spclient.spotify.com`、`DOMAIN-WILDCARD,*-spclient.spotify.com` 及广告域名（`sponsored-recommendations.spotify.com`、`adeventtracker.spotify.com`、`ads-fa.spotify.com`）的规则排到最前面。
+
+- 桥终结 `*spclient.spotify.com` 的 TLS，把 `nebula/v1/configuration/attributes`、`bootstrap/v1/bootstrap`、`user-customization-service/v1/customize` 的 protobuf 响应改写为 premium 并去广告（逻辑来自 [YuXilong/surge-modules](https://github.com/YuXilong/surge-modules)）；上游用 DoH 求真实 IP 再直连，绕开 TUN fake-ip 回环。
+- 证书与日志在 `%APPDATA%\spotify-mitm`（不入库）；CA 只装当前用户，不用时 `certutil -user -delstore Root <指纹>` 删掉。
+- MITM 意味着本机脚本能看到 Spotify 的 Authorization token；免费账户不要选超高/无损音质。
+- 手机端 Surge / Shadowrocket / 官方 Clash App 自带模块和 MITM，直接用 [Spotify.module](https://github.com/YuXilong/surge-modules/blob/main/Spotify.module)，不需要这个桥。
 
 ## 更新规则
 

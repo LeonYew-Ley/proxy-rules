@@ -1,0 +1,15 @@
+{
+  "name": "spotify-mitm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local HTTPS MITM bridge for mihomo/Clash Verge: unlock Spotify Premium attributes & block ads on desktop",
+  "main": "mitm.js",
+  "scripts": {
+    "start": "node mitm.js",
+    "gen-cert": "node gen-cert.js",
+    "test": "node selftest.js"
+  },
+  "dependencies": {
+    "protobufjs": "^7.5.4"
+  }
+}
