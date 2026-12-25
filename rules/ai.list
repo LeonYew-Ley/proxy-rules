@@ -68,6 +68,7 @@ DOMAIN-SUFFIX,todesktop.com
 DOMAIN-SUFFIX,workos.com
 DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,openrouter.ai
 
 # STUN（WebRTC）：让 WebRTC 的 UDP 出口和 AI 网站一致
 DOMAIN-KEYWORD,stun
