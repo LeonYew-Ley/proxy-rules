@@ -2,6 +2,18 @@
 # 来源：Clash Verge Script.js 的 aiDomains + STUN 关键字 + 公共 DNS IP
 
 DOMAIN-SUFFIX,google.com
+# Google 地区域名（登录态跳转如 accounts.google.co.jp 等，避免落入香港默认节点导致 Gemini 不可用）
+DOMAIN-SUFFIX,google.co.jp
+DOMAIN-SUFFIX,google.com.tw
+DOMAIN-SUFFIX,google.com.hk
+DOMAIN-SUFFIX,google.com.sg
+DOMAIN-SUFFIX,google.co.uk
+DOMAIN-SUFFIX,google.co.kr
+DOMAIN-SUFFIX,google.com.au
+DOMAIN-SUFFIX,google.ca
+DOMAIN-SUFFIX,google.de
+DOMAIN-SUFFIX,google.fr
+DOMAIN-SUFFIX,google.cn
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,gstatic.com
 DOMAIN-SUFFIX,googleusercontent.com
